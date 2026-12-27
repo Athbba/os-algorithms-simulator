@@ -210,7 +210,7 @@ public class BankersAlgorithm {
         StringBuilder sequence = new StringBuilder();
         for (int i = 0; i < n; i++) {
             sequence.append("P").append(safeSeq[i]);
-            if (i < n - 1) sequence.append(" → ");
+            if (i < n - 1) sequence.append(" -> ");
         }
         return sequence.toString();
     }
@@ -273,7 +273,7 @@ public class BankersAlgorithm {
         StringBuilder sequence = new StringBuilder();
         for (int i = 0; i < n; i++) {
             sequence.append("P").append(safeSeq[i]);
-            if (i < n - 1) sequence.append(" → ");
+            if (i < n - 1) sequence.append(" -> ");
         }
         return sequence.toString();
     }

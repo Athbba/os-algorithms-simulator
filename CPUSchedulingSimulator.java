@@ -223,14 +223,10 @@ public class CPUSchedulingSimulator {
                 waitingTime[index] = turnaroundTime[index] - processQueue[shortestJobIndex].getBurstTime();
             }
         }
-        for (int i = 0; i < processes.length; i++) {
-            for (int j = 0; j < processQueue.length; j++) {
-                if (processes[i].getId() == processQueue[j].getId()) {
-                    processes[i].setWaitingTime(waitingTime[j]);
-                    processes[i].setTurnaroundTime(turnaroundTime[j]);
-                    break;
-                }
-            }
+        // Results are stored by process ID, not by arrival order
+        for (Process process : processes) {
+            process.setWaitingTime(waitingTime[process.getId() - 1]);
+            process.setTurnaroundTime(turnaroundTime[process.getId() - 1]);
         }
         displayResults(processes, ganttChart);
     }
@@ -249,6 +245,8 @@ public class CPUSchedulingSimulator {
         int[] turnaroundTime = new int[processQueue.length];
         List<GanttChartEntry> ganttChart = new ArrayList<>();
         
+        // The CPU is idle until the first process arrives
+        currentTime = processQueue[0].getArrivalTime();
         readyQueue.add(processQueue[0]);
         int currentIndex = 1;
         
