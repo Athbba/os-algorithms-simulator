@@ -1,29 +1,40 @@
 # Operating Systems Algorithms Simulator
 
-A modular Java simulation tool that models core operating system algorithms for process scheduling, deadlock avoidance, and virtual memory management.
+A Java command-line program that runs classic operating system algorithms on the numbers you enter and compares the results.
 
-## Features
+## What it simulates
 
-### 1. CPU Scheduling
-- **First-Come, First-Served (FCFS)**
-- **Shortest Job First (SJF)** (Preemptive & Non-preemptive)
-- **Round Robin (RR)** with configurable time quantum
-- Computes Gantt charts, per-process turnaround & waiting times, and compares averages across all algorithms.
+**CPU scheduling:** First-Come First-Served, Shortest Job First (preemptive and non-preemptive) and Round Robin with your choice of time quantum. For each one you get a Gantt chart, waiting and turnaround times, and a comparison of the averages.
 
-### 2. Deadlock Avoidance (Banker's Algorithm)
-- Evaluates Allocation, Max, Available, and Need matrices.
-- Computes safe execution sequences ($P_i \rightarrow P_j$).
-- Simulates real-time resource requests and safe state approvals.
+**Deadlock avoidance (Banker's algorithm):** works out the Need matrix, finds a safe sequence, and checks whether a new resource request can be granted safely.
 
-### 3. Page Replacement Simulation
-- **First-In-First-Out (FIFO)**
-- **Least Recently Used (LRU)**
-- **Optimal Replacement**
-- Evaluates frame-by-frame memory states, total page faults, hit ratios, and miss ratios.
+**Page replacement:** FIFO, LRU and Optimal, with the memory frames after every reference, total page faults, and hit and miss ratios.
 
-## How to Run
+## Run it
 
-Compile and run via command line:
+You need JDK 8 or later.
+
 ```bash
+git clone https://github.com/Athbba/os-algorithms-simulator.git
+cd os-algorithms-simulator
 javac *.java
 java Main
+```
+
+## Example
+
+Choose **3** (page replacement), enter **3** frames and this reference string:
+
+```text
+7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1
+```
+
+The program shows each step, then compares the algorithms:
+
+```text
+| Algorithm      | Page Faults  | Hit Ratio   | Miss Ratio  |
++----------------+--------------+-------------+-------------+
+| FIFO           | 15           | 0.25        | 0.75        |
+| Optimal        | 9            | 0.55        | 0.45        |
+| LRU            | 12           | 0.40        | 0.60        |
+```
